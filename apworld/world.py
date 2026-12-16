@@ -83,6 +83,7 @@ class FungerWorld(World):
 
         #Probably put this in its own function, just writing this out here for now
         funger_json["Options"]["Character"] = str(self.options.character)
+        funger_json["Options"]["Difficulty"] = str(self.options.difficulty)
 
         with open('fungerpelago_data.json', 'w', encoding='utf-8') as f:
             json.dump(funger_json, f, ensure_ascii=False, indent=4)

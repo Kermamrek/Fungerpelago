@@ -342,9 +342,17 @@ fungerDataLoad = function() {
 						break;
 				}
 			// Set difficulty
-			// switch(fungerData.Options.Difficulty){
-			//
-			// }
+			switch(fungerData.Options.Difficulty){
+				case "DifficultyChoice(Fear And Hunger)":
+					$gameVariables.setValue(418, 1);
+					break;
+				case "DifficultyChoice(Terror And Starvation)":
+					$gameVariables.setValue(418, 2);
+					break;
+				case "DifficultyChoice(Hard Mode)":
+					$gameVariables.setValue(418, 3);
+					break;
+			}
 			// Set variants
 			for(var i in variantList) {
 				switch(variantList[i]){
