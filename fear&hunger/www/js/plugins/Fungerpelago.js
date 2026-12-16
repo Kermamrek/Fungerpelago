@@ -307,9 +307,43 @@ fungerDataLoad = function() {
 		const fungerData = JSON.parse(fs.readFileSync(fungerPath, 'utf8'));
 		// If variant letter is A, set the internal var to 1, etc...
 		const variantMap = {"A": 1, "B": 2, "C": 3, "D": 4};
+		// const characterMap = {"CharacterChoice(Mercenary)": 1, "CharacterChoice(Knight)": 2, "CharacterChoice(Dark Priest)": 3, "CharacterChoice(Outlander)": 4};
+		const difficultyMap = {"Fear & Hunger": 1, "Terror & Starvation": 2, "Hard Mode": 3};
 		// Have to do variantList like this because idk javascript
 		const variantList = Object.keys(fungerData.Variants);
 		try {
+			// Set character
+			console.log("Selected Character: " + fungerData.Options.Character);
+				switch(fungerData.Options.Character){
+					case "CharacterChoice(Mercenary)":
+						$gameSwitches.setValue(246,1); // 246 = MERCENARY SELECT
+						// Probably redundant but good to be sure
+						$gameSwitches.setValue(242,0);
+						$gameSwitches.setValue(243,0);
+						$gameSwitches.setValue(244,0);
+						break;
+					case "CharacterChoice(Knight)":
+						$gameSwitches.setValue(242,1); // 242 = KNIGHT SELECT
+						$gameSwitches.setValue(246,0);
+						$gameSwitches.setValue(243,0);
+						$gameSwitches.setValue(244,0);
+						break;
+					case "CharacterChoice(Dark Priest)":
+						$gameSwitches.setValue(243,1); // 243 = DARK PRIEST SELECT
+						$gameSwitches.setValue(242,0);
+						$gameSwitches.setValue(246,0);
+						$gameSwitches.setValue(244,0);
+						break;
+					case "CharacterChoice(Outlander)":
+						$gameSwitches.setValue(244,1); // 244 = OUTLANDER SELECT
+						$gameSwitches.setValue(242,0);
+						$gameSwitches.setValue(243,0);
+						$gameSwitches.setValue(246,0);
+						break;
+				}
+			// Set difficulty
+			switch(fungerData.Options.Difficulty)
+			// Set variants
 			for(var i in variantList) {
 				switch(variantList[i]){
 					case "Level 1 - Entrance":
@@ -570,6 +604,7 @@ Scene_Load.prototype.onLoadSuccess = function() {
 		// other things like autorunning messages have priority over it.
 		// Is there a better way?
 		$gameTemp.reserveCommonEvent(317);
+		// TODO: Add a double check for fungerpelago_data.json mismatch
 };
 
 victory = function(){
