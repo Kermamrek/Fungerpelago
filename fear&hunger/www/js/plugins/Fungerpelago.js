@@ -342,7 +342,9 @@ fungerDataLoad = function() {
 						break;
 				}
 			// Set difficulty
-			switch(fungerData.Options.Difficulty)
+			// switch(fungerData.Options.Difficulty){
+			//
+			// }
 			// Set variants
 			for(var i in variantList) {
 				switch(variantList[i]){
