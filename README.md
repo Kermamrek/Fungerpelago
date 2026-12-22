@@ -36,5 +36,10 @@ Coming soon! We are looking to automate building the .apworld and creating relea
 5. Place `fungerpelago_data.json` inside the root directory of your Fear & Hunger installation (For example, `steamapps/common/Fear & Hunger`). This file may change every time you generate, so make sure to also copy `fungerpelago_data.json` every time you start a new Archipelago seed!
 6. Once you've copied over your personalized data file, it's as simple as starting a new game in Fear & Hunger and following the instructions there.
 
+# Known issues
+Right now there are a few quality of life options inside the options creator that don't do anything. We are currently debating if we should include them or not, but they probably will be removed or changed in the future. The "Ending" option also doesn't do anything, and you can get any ending you want regardless of what you set that as.
+
+Coinflips are currently not implemented, so any item that is obtained from them will not be randomized through Archipelago.
+
 # Changes
 Right now changes are hosted on [CHANGES.md](https://github.com/Kermamrek/Fungerpelago/blob/main/CHANGES.md), however this may change in the future.
