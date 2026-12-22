@@ -4,6 +4,7 @@
 from collections.abc import Mapping
 from typing import Any
 import json
+import os
 
 # Imports of base Archipelago modules must be absolute.
 from BaseClasses import ItemClassification, Region
@@ -30,6 +31,8 @@ class FungerWorld(World):
     options_dataclass = FungerOptions
     options: FungerOptions
 
+    funger_json = { "Variants":{}, "Options":{}}
+
     location_name_to_id = {}  # noqa: RUF012
     for region_data in REGIONS:
         if region_data.locations:
@@ -50,7 +53,6 @@ class FungerWorld(World):
         regions = [Region(region_data.name, self.player, self.multiworld) for region_data in REGIONS]
         self.multiworld.regions += regions
 
-        funger_json = { "Variants":{}, "Options":{}}
         for region_data in REGIONS:
             region = self.get_region(region_data.name)
 
@@ -61,15 +63,15 @@ class FungerWorld(World):
             region_name = region_data.name
             if region_data.variants:
                 if region_name == "Level 1 - Courtyard":
-                    if funger_json["Variants"]["Level 1 - Entrance"] == "A":
-                        funger_json["Variants"][region_name] = "A"
+                    if self.funger_json["Variants"]["Level 1 - Entrance"] == "A":
+                        self.funger_json["Variants"][region_name] = "A"
                         variant = "A"
                     else:
-                        funger_json["Variants"][region_name] = "B"
+                        self.funger_json["Variants"][region_name] = "B"
                         variant = "B"
                 else:
                     variant = self.random.choice(list(region_data.variants.keys()))
-                    funger_json["Variants"][region_name] = variant
+                    self.funger_json["Variants"][region_name] = variant
                 print(f"{region_name} is {variant}")
                 region_data.locations = region_data.variants[variant]
                 region_name = f"{region_data.name} ({variant})"
@@ -82,13 +84,17 @@ class FungerWorld(World):
             )
 
         #Probably put this in its own function, just writing this out here for now
-        funger_json["Options"]["Character"] = str(self.options.character)
-        funger_json["Options"]["Difficulty"] = str(self.options.difficulty)
+        self.funger_json["Options"]["Character"] = str(self.options.character)
+        self.funger_json["Options"]["Difficulty"] = str(self.options.difficulty)
 
-        with open('fungerpelago_data.json', 'w', encoding='utf-8') as f:
-            json.dump(funger_json, f, ensure_ascii=False, indent=4)
+        # with open('fungerpelago_data.json', 'w', encoding='utf-8') as f:
+        #     json.dump(funger_json, f, ensure_ascii=False, indent=4)
 
         # create_events(self)
+
+    def generate_output(self, output_directory: str) -> None:
+        with open(os.path.join(output_directory, 'fungerpelago_data.json'), 'w', encoding='utf-8') as f:
+            json.dump(self.funger_json, f, ensure_ascii=False, indent=4)
 
     def set_rules(self) -> None:
         rules.set_all_rules(self)
