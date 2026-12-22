@@ -21,7 +21,7 @@ If you wish to enable the console to diagnose bugs, you can do so by editing `rp
 https://forums.rpgmakerweb.com/threads/open-console-after-deployment.99531/#post-895451
 
 ## Installing the Stable Release
-Coming soon!
+Coming soon! We are looking to automate building the .apworld and creating releases using Github Actions, but for right now the Nightly will have very similar install instructions.
 
 ## Installing the Nightly (Unstable)
 1. Click the green "Code" button at the top, then "Download .zip"
@@ -29,9 +29,12 @@ Coming soon!
 3. Extract `fungerpelago.apworld` into your Archipelago directory, inside the `custom_worlds` folder.
 
 ## Running Fungerpelago
-Configure the settings as you would with any other APWorld, and then send the resulting `.yaml` options file to the host of your world (or have them configure things for you). There is one key difference however: After generating the `.yaml`, Archipelago will also create a file called `fungerpelago_data.json` in its root directory. This is **required** to play Fungerpelago, so copy it over to the root directory of Fear & Hunger (For example, `steamapps/common/Fear & Hunger`). This file may change every time you generate a new `.yaml` file, so make sure to also copy `fungerpelago_data.json` every time you change your APWorld settings!
-
-Once you've copied over your personalized data file, it's as simple as starting a new game in Fear & Hunger and following the instructions there.
+1. Configure the settings as you would with any other APWorld, using the options creator.
+2. Put the resulting `.yaml` file in your Archipelago directory, under `/Players`. If somebody else is hosting the world, send the `.yaml` file to them and have them do that.
+3. Generate the seed.
+4. **Important**: Once the seed is generated, there will be a file created inside the seed's `.zip` archive called `fungerpelago_data.json`. **This file is required for Fungerpelago to run**. Extract that file from the seed's `.zip`, or have the host send it to you.
+5. Place `fungerpelago_data.json` inside the root directory of your Fear & Hunger installation (For example, `steamapps/common/Fear & Hunger`). This file may change every time you generate, so make sure to also copy `fungerpelago_data.json` every time you start a new Archipelago seed!
+6. Once you've copied over your personalized data file, it's as simple as starting a new game in Fear & Hunger and following the instructions there.
 
 # Changes
 Right now changes are hosted on [CHANGES.md](https://github.com/Kermamrek/Fungerpelago/blob/main/CHANGES.md), however this may change in the future.
