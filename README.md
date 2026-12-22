@@ -41,5 +41,7 @@ Right now there are a few quality of life options inside the options creator tha
 
 Coinflips are currently not implemented, so any item that is obtained from them will not be randomized through Archipelago.
 
+Right now there is no item logic implemented in the sense of game progression, so it is possible to get impossible seeds. For example, there is nothing yet saying you require the Cube of the Depths to enter Ma'habre.
+
 # Changes
 Right now changes are hosted on [CHANGES.md](https://github.com/Kermamrek/Fungerpelago/blob/main/CHANGES.md), however this may change in the future.
