@@ -37,11 +37,10 @@ Coming soon! We are looking to automate building the .apworld and creating relea
 6. Once you've copied over your personalized data file, it's as simple as starting a new game in Fear & Hunger and following the instructions there.
 
 # Known issues
-Right now there are a few quality of life options inside the options creator that don't do anything. We are currently debating if we should include them or not, but they probably will be removed or changed in the future. The "Ending" option also doesn't do anything, and you can get any ending you want regardless of what you set that as.
-
-Coinflips are currently not implemented, so any item that is obtained from them will not be randomized through Archipelago.
-
-Right now there is no item logic implemented in the sense of game progression, so it is possible to get impossible seeds. For example, there is nothing yet saying you require the Cube of the Depths to enter Ma'habre.
+* Right now there are a few quality of life options inside the options creator that don't do anything. We are currently debating if we should include them or not, but they probably will be removed or changed in the future. The "Ending" option also doesn't do anything, and you can get any ending you want regardless of what you set that as.
+* Coinflips are currently not implemented, so any item that is obtained from them will not be randomized through Archipelago.
+* There is no item logic implemented in the sense of game progression, so it is possible to get impossible seeds. For example, there is nothing yet saying you require the Cube of the Depths to enter Ma'habre.
+* Using https://archipelago.gg/uploads to host a game gives an error due to `fungerpelago_data.json` being in the host zip file. A current workaround if using the website is to re-zip everything *but* the data json file after the seed is created.
 
 # Changes
 Right now changes are hosted on [CHANGES.md](https://github.com/Kermamrek/Fungerpelago/blob/main/CHANGES.md), however this may change in the future.
